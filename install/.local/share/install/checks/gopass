@@ -5,6 +5,8 @@ source "$(dirname "$0")/_lib.sh"
 LATEST=$(github_latest gopasspw/gopass)
 LATEST="${LATEST#v}"
 
-INSTALLED=$(gopass version 2>/dev/null | head -1 | awk '{print $2}') || INSTALLED="not installed"
+# gopass keeps writing after the version line, so a `head -1` would exit first
+# and SIGPIPE it - awk reads the whole output instead
+INSTALLED=$(gopass version 2>/dev/null | awk 'NR == 1 {print $2}') || INSTALLED="not installed"
 
 check_version gopass "$INSTALLED" "$LATEST"
