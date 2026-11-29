@@ -8,8 +8,37 @@ authenticate_sudo
 
 SERVICE_NAME="high-performance.service"
 SERVICE_PATH="/etc/systemd/system/$SERVICE_NAME"
+SCRIPT_PATH="/usr/local/sbin/set-performance-profile"
 
 echo "Installing $SERVICE_NAME..."
+
+# system76-power exits nonzero when any sata port refuses its link power
+# policy, yet still applies the rest of the profile - newer kernels refuse lpm
+# changes on external and hotplug ports (os error 95), so the script only fails
+# on other errors
+sudo tee "$SCRIPT_PATH" >/dev/null <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+
+if OUTPUT=$(system76-power profile performance 2>&1); then
+  exit 0
+fi
+
+# keep the daemon's error list in the journal
+echo "$OUTPUT" >&2
+
+# fail unless the daemon listed errors and every one is a refused lpm policy
+awk '
+  /^    - / {
+    listed++
+    if ($0 !~ /^    - failed to set scsi host profiles: .*\(os error 95\)$/) other++
+  }
+  END { exit !(listed && !other) }
+' <<<"$OUTPUT"
+
+echo "performance profile set; ignored the sata ports that refuse lpm changes"
+EOF
+sudo chmod 755 "$SCRIPT_PATH"
 
 # write the unit file
 sudo tee "$SERVICE_PATH" >/dev/null <<'EOF'
@@ -19,7 +48,7 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/system76-power profile performance
+ExecStart=/usr/local/sbin/set-performance-profile
 
 [Install]
 WantedBy=multi-user.target
