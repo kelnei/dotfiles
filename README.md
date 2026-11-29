@@ -12,6 +12,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 | `install` | `~/.local/bin/recipe_install`, `~/.local/bin/recipe_check`, `~/.local/bin/recipe_update`, `~/.local/share/install/recipes/*`, `~/.local/share/install/checks/*` |
 | `nvim` | `~/.config/nvim/` |
 | `starship` | `~/.config/starship.toml` |
+| `systemd` | `~/.config/systemd/user/*.service` |
 | `tmux` | `~/.tmux.conf` |
 
 ## Setup
