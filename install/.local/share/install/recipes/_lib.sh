@@ -88,6 +88,16 @@ is_headless() {
   [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]
 }
 
+# prompt for sudo credentials upfront, but only when sudo needs a password -
+# `sudo -v` alone asks for one unless every sudoers entry for the user has
+# NOPASSWD, so it still prompts when a NOPASSWD drop-in sits beside %sudo
+authenticate_sudo() {
+  if sudo -n true 2>/dev/null; then
+    return
+  fi
+  sudo -v
+}
+
 # true if gh is installed and authenticated against github.com (not an enterprise host)
 _have_gh_github() {
   command -v gh &>/dev/null && gh auth status --hostname github.com &>/dev/null

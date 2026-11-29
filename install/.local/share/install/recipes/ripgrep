@@ -12,8 +12,7 @@ LATEST=$(github_latest BurntSushi/ripgrep)
 
 echo "Installing ripgrep ${LATEST}..."
 if [ "$ARCH" = amd64 ]; then
-  # prompt for sudo credentials upfront
-  sudo -v
+  authenticate_sudo
   github_download BurntSushi/ripgrep "$LATEST" "ripgrep_${LATEST}-1_amd64.deb" /tmp/ripgrep.deb
   sudo dpkg -i /tmp/ripgrep.deb
   rm /tmp/ripgrep.deb

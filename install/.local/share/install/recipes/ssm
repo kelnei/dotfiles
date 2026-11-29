@@ -9,8 +9,7 @@ amd64) ARCH=ubuntu_64bit ;;
 arm64) ARCH=ubuntu_arm64 ;;
 esac
 
-# prompt for sudo credentials upfront
-sudo -v
+authenticate_sudo
 
 echo "Installing latest session manager plugin..."
 curl -fsSL "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/${ARCH}/session-manager-plugin.deb" -o /tmp/session-manager-plugin.deb

@@ -8,8 +8,7 @@ INSTALL_PREFIX="$HOME/.local"
 INSTALL_DIR="$INSTALL_PREFIX/bin"
 TMP_DIR=$(mktemp -d)
 
-# prompt for sudo credentials upfront
-sudo -v
+authenticate_sudo
 
 echo "Fetching latest tmux release..."
 LATEST=$(github_latest tmux/tmux)

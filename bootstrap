@@ -4,8 +4,10 @@ set -euo pipefail
 DOTFILES_DIR="$HOME/.dotfiles"
 PACKAGES=(bash ghostty git install nvim starship systemd tmux)
 
-# prompt for sudo once upfront
-sudo -v
+# shellcheck source=install/.local/share/install/recipes/_lib.sh
+source "$DOTFILES_DIR/install/.local/share/install/recipes/_lib.sh"
+
+authenticate_sudo
 
 echo "Installing system dependencies..."
 sudo apt-get update -y

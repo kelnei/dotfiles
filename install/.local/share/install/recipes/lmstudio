@@ -9,8 +9,7 @@ ICON_PATH="$ICON_DIR/lm-studio.png"
 DESKTOP_FILE="/usr/share/applications/lm-studio.desktop"
 ARCH=$(recipe_arch x64)
 
-# prompt for sudo credentials upfront
-sudo -v
+authenticate_sudo
 
 echo "Installing latest LM Studio..."
 curl -fsSL -o /tmp/lm-studio.deb "https://lmstudio.ai/download/latest/linux/${ARCH}?format=deb"
