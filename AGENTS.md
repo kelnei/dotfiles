@@ -40,6 +40,7 @@ directory tree mirrors `$HOME` exactly. Stowing a package creates symlinks in `$
   starship/    -> ~/.config/starship.toml
   systemd/     -> ~/.config/systemd/user/*.service
   tmux/        -> ~/.tmux.conf
+  wireplumber/ -> ~/.config/wireplumber/wireplumber.conf.d/*.conf
 ```
 
 To stow a package:
@@ -49,7 +50,7 @@ stow --dir=$HOME/.dotfiles --target=$HOME <package>
 
 To restow all packages after adding files:
 ```bash
-stow --dir=$HOME/.dotfiles --target=$HOME --restow bash git ghostty install nvim starship systemd tmux
+stow --dir=$HOME/.dotfiles --target=$HOME --restow bash git ghostty install nvim starship systemd tmux wireplumber
 ```
 
 ---

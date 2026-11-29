@@ -14,6 +14,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 | `starship` | `~/.config/starship.toml` |
 | `systemd` | `~/.config/systemd/user/*.service` |
 | `tmux` | `~/.tmux.conf` |
+| `wireplumber` | `~/.config/wireplumber/wireplumber.conf.d/*.conf` |
 
 ## Setup
 

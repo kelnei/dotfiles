@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DOTFILES_DIR="$HOME/.dotfiles"
-PACKAGES=(bash ghostty git install nvim starship systemd tmux)
+PACKAGES=(bash ghostty git install nvim starship systemd tmux wireplumber)
 
 # shellcheck source=install/.local/share/install/recipes/_lib.sh
 source "$DOTFILES_DIR/install/.local/share/install/recipes/_lib.sh"
