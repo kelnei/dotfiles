@@ -12,7 +12,7 @@ SERVICE_PATH="/etc/systemd/system/$SERVICE_NAME"
 echo "Installing $SERVICE_NAME..."
 
 # write the unit file
-sudo tee "$SERVICE_PATH" > /dev/null <<'EOF'
+sudo tee "$SERVICE_PATH" >/dev/null <<'EOF'
 [Unit]
 Description=Set performance profile on boot
 After=multi-user.target
